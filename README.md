@@ -44,4 +44,4 @@ node server.mjs
 
 - [승리의 그날까지](https://github.com/tillvictorycomes/TillVictoryComes-font) 웹폰트
 - [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) 웹폰트 서브셋. 라이선스는 OFL.txt에 포함되어 있습니다.
-- winner.jpg는 제공된 1등 별 그래픽을 활용한 이미지입니다.
+- 1등 별 이미지 `winner.jpg`는 [Winner 1st star label design](https://www.magnific.com/free-vector/winner-1st-star-label-design_1146131.htm)의 가운데 별을 잘라 사용했습니다. Image by [starline](https://www.magnific.com/author/starline) on Magnific.
