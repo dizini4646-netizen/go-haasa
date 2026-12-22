@@ -4,3 +4,6 @@
 node_modules/
 scratch/
 attachments/
+
+/docs/locked.png
+/docs/unlocked.png
