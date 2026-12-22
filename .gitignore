@@ -1,0 +1,6 @@
+*.db*
+*.sqlite*
+.env*
+node_modules/
+scratch/
+attachments/
