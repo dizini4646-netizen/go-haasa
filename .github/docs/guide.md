@@ -32,7 +32,7 @@ node server.mjs
 
 Cloudflare Pages에서는 빌드 명령으로 `node build.mjs`, 출력 디렉터리로 `dist`를 지정합니다. 프로젝트의 Settings → Bindings에서 D1 바인딩 이름을 `DB`로 설정하고 기존 `gohaasa` 데이터베이스를 선택한 뒤 다시 배포합니다. 테스트 배포에는 별도 DB를 사용하세요.
 
-Workers에서는 `worker.mjs`가 진입점입니다. 빌드 명령은 `node build.mjs`, 정적 디렉터리는 `dist`, 정적 바인딩은 `ASSETS`, D1 바인딩은 `DB`입니다. Workers 프로젝트 이름과 기존 D1 ID를 확인한 뒤 Wrangler에 지정합니다.
+Workers에서는 `worker.mjs`가 진입점입니다. 빌드 명령은 `node build.mjs`, 정적 디렉터리는 `dist`, 정적 바인딩은 `ASSETS`, D1 바인딩은 `DB`입니다. wrangler.jsonc의 go-haasa Worker가 기존 gohaasa 데이터베이스를 이름으로 연결합니다. Wrangler 4에서 npx wrangler deploy로 배포합니다.
 
 두 방식 모두 프론트엔드는 같은 도메인의 `/ranking`, `/cheer/...`, `/archive/...`를 호출합니다. 첫 API 요청에서 D1에 `go_players`, `go_cheers`, `go_ranks` 테이블을 생성합니다. 기존 로컬 데이터는 자동 이전하지 않습니다. 배포 후 `/ranking`에서 JSON이 반환되는지 확인하세요. `D1_BINDING_MISSING`은 바인딩이 설정되지 않았다는 뜻입니다.
 

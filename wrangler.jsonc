@@ -1,0 +1,9 @@
+{
+  "name": "go-haasa",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": true,
+  "build": { "command": "node build.mjs" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "gohaasa" }]
+}
