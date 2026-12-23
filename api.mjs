@@ -12,7 +12,7 @@ const schema=[
     PRIMARY KEY(day,sign))`
 ]
 let ready
-async function setup(db){
+export async function setup(db){
   if(!ready)ready=db.batch(schema.map(sql=>db.prepare(sql))).catch(err=>{ready=null;throw err})
   await ready
 }

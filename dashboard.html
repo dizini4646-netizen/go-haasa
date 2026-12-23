@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Go하아사 관리</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7fa;color:#262433;font:15px/1.55 system-ui,sans-serif;letter-spacing:-.03em}
+main{max-width:790px;margin:auto;padding:22px 16px 100px}
+header,nav,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{margin:8px 0 26px}header strong{margin-right:auto;font-size:20px}a{color:#be195f}
+button,input,select{font:inherit;letter-spacing:inherit;border:1px solid #dcdce6;border-radius:10px;background:white;color:inherit;padding:10px 13px;min-width:0}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#db2877}
+.primary,nav .on{background:#ce206a;color:white;border-color:transparent}
+section,form{border:1px solid #e6e5ec;border-radius:18px;background:white;padding:22px;margin:16px 0}
+form{max-width:400px;margin:12vh auto}form input,form button,label input:not([type=checkbox]){display:block;width:100%;margin:5px 0 13px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px;margin-top:16px}p,label{font-size:14px;color:#625f72}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#skills label{border:1px solid #e2e1e9;border-radius:10px;padding:10px;display:flex;align-items:center;gap:6px}
+#skills label:has(:checked){color:#b01257;background:#fff1f7;border-color:#ee9bc1}
+input[type=checkbox]{accent-color:#ce206a;width:17px;height:17px;flex:none}
+#visitor{flex:1;width:100%;font-size:13px}#preview{color:#bd165f;font-weight:600}
+#table{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:8px;margin:15px 0;font-size:14px}
+#table input{width:100%;text-align:right;padding:7px}
+footer:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);border-radius:14px;background:#262433;color:white;max-width:92%;width:max-content;padding:12px 18px;z-index:3}
+[hidden]{display:none!important}
+@media(max-width:520px){section{padding:14px}#skills{grid-template-columns:1fr}#visitor{flex-basis:100%}button{font-size:14px}#table{gap:5px}}
+</style>
+<main>
+<header><strong>Go하아사 · 관리자</strong><a href="/" target="_blank" rel="noopener">게임 열기 ↗</a><button id="logout" hidden>로그아웃</button></header>
+<form id="login"><h1>관리자 로그인</h1>
+<label>아이디<input id="user" autocomplete="username" required></label>
+<label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="primary">로그인</button></form>
+<div id="panel" hidden>
+<nav><button class="on" id="profileTab">사용자 설정</button><button id="historyTab">날짜별 순위</button></nav>
+<div id="profile">
+<section><h2>첫 진입 설정</h2><p>이 브라우저의 첫 화면만 바뀝니다. 포인트와 스킬은 유지됩니다.</p>
+<div class="bar"><select id="pick" aria-label="첫 화면"><option value="">첫 진입 · 별자리 선택 화면</option></select><button id="apply">첫 화면 적용</button></div></section>
+<section><h2>사용자 기록</h2><p>기본 대상은 이 브라우저입니다. 다른 사용자는 브라우저 ID로 불러올 수 있습니다.</p>
+<div class="bar"><input aria-label="브라우저 ID" id="visitor"><button id="mine">내 ID</button><button id="load">불러오기</button></div>
+<div id="editor" hidden>
+<h3>포인트와 누적 기록</h3>
+<div class="grid"><label>별자리 포인트<input type="number" id="points" min="0" required></label><label>누적 응원 횟수<input type="number" id="total" min="0" required></label></div>
+<div class="bar"><button id="give">+1,000 P</button><button id="simulate">응원 1회 테스트</button></div>
+<h3>스킬 구매 상태</h3>
+<p>체크하면 구매한 것으로 설정합니다. 즉시 응원 이력은 추가 점수를 지급하지 않습니다.</p>
+<div class="grid" id="skills"></div>
+<h3 id="preview"></h3>
+<div class="bar"><button id="basic">기본 4개</button><button id="all">전체 구매</button><button id="none">전체 해제</button></div>
+<h3>구매 테스트</h3>
+<div class="bar"><select id="testSkill" aria-label="테스트 스킬"></select><button id="buy">구매 테스트</button></div>
+<p id="result"></p>
+<p>테스트와 수정은 아래 저장 버튼을 눌러야 D1에 반영됩니다. 전체 순위는 바뀌지 않습니다.</p>
+<div class="bar"><button id="reset">수정 취소</button><button class="primary" id="save">사용자 기록 저장</button></div>
+</div></section></div>
+<section id="history" hidden><h2>날짜별 전체 순위</h2>
+<p>한국 시간 기준입니다. 저장하면 모든 사용자에게 보이는 집계가 변경됩니다. 개인 기록은 유지됩니다.</p>
+<div class="bar"><input id="date" type="date" aria-label="집계일"><button id="readDay">불러오기</button></div>
+<div id="dayEditor" hidden><div id="table"><b>별자리</b><b>응원 인원</b><b>응원 횟수</b></div>
+<p>두 값이 모두 0이면 해당 별자리의 집계 행을 제외합니다.</p>
+<div class="bar"><button id="clear">모두 0으로</button><button id="undo">수정 취소</button><button class="primary" id="writeDay">순위 저장</button></div></div></section>
+</div><footer role="status" id="notice"></footer></main>
+<script type="module" src="/dashboard.js"></script></html>

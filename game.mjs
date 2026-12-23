@@ -1,5 +1,5 @@
 // Bits 0–4 track permanent upgrades, 5–9 track first use of repeatable skills.
-const skills=Array.from({length:10},(_,i)=>({
+export const skills=Array.from({length:10},(_,i)=>({
   cost:(i+1)*100,
   bonus:i%2===0?(i/2+1)*100:0,
   flag:1<<((i%2===0?5:0)+Math.floor(i/2))
