@@ -7,3 +7,8 @@ attachments/
 
 /docs/locked.png
 /docs/unlocked.png
+
+.wrangler/
+.dev.vars*
+dist/
+.wrangler-test.json
