@@ -27,6 +27,10 @@ http.createServer((req,res)=>{
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'})
     return fs.createReadStream('index.html').pipe(res)
   }
+  if(req.method==='GET' && ['/title.png','/subtitle.png'].includes(req.url)){
+    res.setHeader('Content-Type','image/png')
+    return fs.createReadStream(req.url.slice(1)).pipe(res)
+  }
   if(req.method==='GET' && req.url==='/winner.jpg'){
     res.setHeader('Content-Type','image/jpeg')
     return fs.createReadStream('winner.jpg').pipe(res)

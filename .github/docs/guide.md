@@ -40,6 +40,6 @@ Workers에서는 `worker.mjs`가 진입점입니다. 빌드 명령은 `node buil
 
 ## 리소스
 
-- [승리의 그날까지](https://github.com/tillvictorycomes/TillVictoryComes-font) 웹폰트
+- 제목과 부제 PNG에는 빛의 계승자 Bold 서체를 사용했습니다.
 - [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) 웹폰트 서브셋. 라이선스는 OFL.txt에 포함되어 있습니다.
 - 1등 별 이미지 `winner.jpg`는 [Winner 1st star label design](https://www.magnific.com/free-vector/winner-1st-star-label-design_1146131.htm)의 가운데 별을 잘라 사용했습니다. Image by [starline](https://www.magnific.com/author/starline) on Magnific.
